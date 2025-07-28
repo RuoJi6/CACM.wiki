@@ -14,8 +14,11 @@
 <br/>
 <br/>
 
+
+[中文手册](https://github.com/RuoJi6/CACM/wiki/CACM-%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B) ｜ [English manual](https://github.com/RuoJi6/CACM/wiki/CACM-Tool-Usage-Guide)
+
 # 项目介绍
-一款Linux权限维持+后渗透的插件，功能：端口扫描，敏感信息，指纹识别，IP伪装，键盘监控，进程隐藏，内容搜索，文件搜索，下载工具，edr/av识别，权限维持，ssh连接伪装等多个功能。
+一款Linux权限维持+后渗透的工具，功能：端口扫描，敏感信息，指纹识别，IP伪装，键盘监控，进程隐藏，内容搜索，文件搜索，下载工具，edr/av识别，权限维持，ssh连接伪装等多个功能。
 
 
 <img width="1136" height="157" alt="image" src="https://github.com/user-attachments/assets/428f6191-17cc-41ec-a1d8-032f8d1439c8" />
@@ -24,6 +27,9 @@
 ![image](https://github.com/user-attachments/assets/dede9aac-dfb6-4a9e-8e13-4a30e38953cd)
 
 ![image](https://github.com/user-attachments/assets/423b1b21-ef0f-4ebc-8c6f-76914119b62a)
+
+
+![image](https://github.com/user-attachments/assets/e09d9c9e-f334-4dd9-93d1-ae9cce712d5b)
 
 
 # 内部计划
@@ -44,3 +50,6 @@
 | hackerschoice |
 | shadow1ng     |
 | chainreactors |
+
+
+## :star2:Stargazers over time [![Stargazers over time](https://starchart.cc/RuoJi6/HackerPermKeeper.svg)](https://starchart.cc/RuoJi6/HackerPermKeeper)
