@@ -1931,6 +1931,6 @@ This project is licensed under the MIT License. See the [LICENSE](https://github
 
 ---
 
-*Last Updated: January 15, 2024*
-*Version: v2.0*
+*Last updated on: July 28, 2025*
+*Version: v1.0*
 *Author: RuoJi6*
