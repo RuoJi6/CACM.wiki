@@ -40,6 +40,11 @@
 | `notime_cp` | 复制文件，保持birth-time、ctime、mtime和atime | Copy file. Keep birth-time, ctime, mtime & atime | T1070.006 | `notime_cp source.txt dest.txt` |
 | `rdns` | 从多个公共数据库进行反向DNS查询 | Reverse DNS from multiple public databases | T1590.005 | `rdns 192.168.1.0/24` |
 | `xssh` | 使用隐蔽功能静默登录远程主机 | Silently log in to remote host with stealth features | T1021.004 | `xssh user@host --stealth` |
+| `ssh_backdoor` | SSH后门用户权限维持 | SSH backdoor user persistence | T1136.001 | `ssh_backdoor create backup_user` |
+| `suidshell` | 创建SUID shell后门 | Create SUID shell backdoor | T1548.001 | `suidshell create /tmp/.shell` |
+| `portmux` | 端口复用 | Port multiplexing | T1090.001 | `portmux setup 22 4444` |
+| `sshmon` | SSH监控和数据传输 | SSH monitoring and data transmission | T1040 | `sshmon start` |
+| `historydel` | 删除历史命令记录 | Delete command history records | T1070.003 | `historydel 100-200` |
 
 ## 📚 工具分类说明 / Tool Categories
 
@@ -81,6 +86,10 @@
 - **xtmux**: 隐藏tmux会话 / Hidden tmux sessions
 - **bin**: 工具下载 / Tool download
 - **lpe**: 权限提升检测 / Privilege escalation detection
+- **ssh_backdoor**: SSH后门用户 / SSH backdoor user
+- **suidshell**: SUID shell后门 / SUID shell backdoor
+- **portmux**: 端口复用 / Port multiplexing
+- **sshmon**: SSH监控 / SSH monitoring
 
 ### ⏰ 时间戳操作 / Timestamp Operations
 - **notime**: 时间戳伪装执行 / Timestamp disguised execution
@@ -89,6 +98,7 @@
 
 ### 🧹 日志清理 / Log Cleaning
 - **xlog**: 日志清理 / Log cleaning
+- **historydel**: 历史命令清理 / Command history cleanup
 
 ### 🛠️ 实用工具 / Utility Tools
 - **common**: 常用命令集合 / Common command collection
