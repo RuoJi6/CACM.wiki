@@ -1513,6 +1513,130 @@ CACM> tit read 9999
 [2024-01-15 14:30:30] mysql -u root -p
 ```
 
+#### ssh_backdoor - SSH Backdoor User Management
+**Function**: Create and manage SSH backdoor users for persistence
+
+**ATT&CK**: T1136.001 (Create Account: Local Account)
+
+**Usage**:
+```bash
+# Create SSH backdoor user
+ssh_backdoor add backup_user
+
+# List all backdoor users
+ssh_backdoor list
+
+# Remove backdoor user
+ssh_backdoor remove backup_user
+
+# Hide user (from who, w commands)
+ssh_backdoor hide backup_user
+
+# Test SSH connection
+ssh_backdoor test backup_user
+
+# Configure SSH service
+ssh_backdoor config
+```
+
+#### suidshell - SUID Shell Backdoor
+**Function**: Create SUID shell backdoor for privilege escalation
+
+**ATT&CK**: T1548.001 (Abuse Elevation Control Mechanism: Setuid and Setgid)
+
+**Usage**:
+```bash
+# Create SUID shell backdoor
+suidshell create /tmp/.shell
+
+# Delete SUID shell backdoor
+suidshell delete /tmp/.shell
+
+# List existing SUID shells
+suidshell list
+```
+
+#### portmux - Port Multiplexing
+**Function**: Implement port multiplexing for covert channels on existing service ports
+
+**ATT&CK**: T1090.001 (Internal Proxy)
+
+**Usage**:
+```bash
+# Setup port multiplexing (multiplex port 22 as 4444)
+portmux setup 22 4444 secret_trigger
+
+# Activate port multiplexing
+portmux activate target.com:22 secret_trigger
+
+# Deactivate port multiplexing
+portmux deactivate target.com:22 secret_trigger
+
+# Test port multiplexing
+portmux test target.com 22 secret_trigger
+```
+
+#### historydel - Command History Cleanup
+**Function**: Delete shell command history records to remove operation traces
+
+**ATT&CK**: T1070.003 (Indicator Removal: Clear Command History)
+
+**Usage**:
+```bash
+# Delete specific line range from history
+historydel 100-200
+
+# Delete history containing specific keywords
+historydel keyword "password"
+
+# Clear entire history file
+historydel clear
+
+# Delete last N commands
+historydel last 50
+```
+
+#### sshmon - SSH Monitoring and Data Transmission
+**Function**: Monitor SSH connections and data transmission, record SSH session content
+
+**ATT&CK**: T1040 (Network Sniffing)
+
+**Usage**:
+```bash
+# Start SSH monitoring
+sshmon start
+
+# Start monitoring with custom output file
+sshmon start --output /tmp/.ssh_logs
+
+# Start encrypted monitoring
+sshmon start --encrypt secret_key
+
+# Start stealth mode monitoring
+sshmon start --stealth --silent
+
+# Check monitoring status
+sshmon status
+
+# View monitoring logs
+sshmon logs
+
+# View recent logs
+sshmon logs --tail
+
+# View raw logs
+sshmon logs --raw
+
+# Decrypt and view logs
+sshmon logs --decrypt secret_key
+
+# Stop monitoring
+sshmon stop
+
+# Clean all monitoring data
+sshmon clean
+```
+
 ### Case 3: Data Collection and Stealth Exfiltration
 
 ```bash
@@ -1667,7 +1791,7 @@ CACM> hide status
 ### File Operations
 | Command | Function | ATT&CK | Example |
 |---------|----------|--------|---------|
-| `wfind` | Writable directory discovery | T1083 | `wfind --world-writable` |
+| `wfind` | Writable directory discovery | T1083 | `wfind /tmp /var` |
 | `hgrep` | Advanced text search | T1083 | `hgrep password /etc/` |
 | `find_subdomains` | Subdomain file search | T1083 | `find_subdomains company.com` |
 | `enc` | File encryption | T1027 | `enc secret.txt` |
@@ -1701,6 +1825,10 @@ CACM> hide status
 | `xtmux` | Hidden tmux sessions | T1564.001 | `xtmux new -s hidden` |
 | `bin` | Tool download | T1105 | `bin nmap curl jq` |
 | `lpe` | Privilege escalation detection | T1068 | `lpe --fast` |
+| `ssh_backdoor` | SSH backdoor user | T1136.001 | `ssh_backdoor create backup_user` |
+| `suidshell` | SUID shell backdoor | T1548.001 | `suidshell create /tmp/.shell` |
+| `portmux` | Port multiplexing | T1090.001 | `portmux setup 22 4444` |
+| `sshmon` | SSH monitoring | T1040 | `sshmon start` |
 
 ### Timestamp Operations
 | Command | Function | ATT&CK | Example |
@@ -1713,6 +1841,7 @@ CACM> hide status
 | Command | Function | ATT&CK | Example |
 |---------|----------|--------|---------|
 | `xlog` | Log cleaning | T1070.003 | `xlog /var/log/auth.log "pattern"` |
+| `historydel` | Command history cleanup | T1070.003 | `historydel 100-200` |
 
 ### Utility Tools
 | Command | Function | ATT&CK | Example |
